@@ -1,0 +1,119 @@
+# Cómo subir OverlayFX a GitHub (guía corta)
+
+Esta guía usa tres archivos:
+
+| Archivo | Para qué sirve |
+|---|---|
+| `OverlayFX-codigo-fuente.zip` | El código del proyecto. Es lo que se sube al repositorio. |
+| `OverlayFX-0.2.0.zip` | El programa listo para usar. Se adjunta a la versión (Release) para que la gente lo descargue. |
+| `GUIA_GITHUB.md` | Esta guía. No hace falta subirla. |
+
+Todo se hace desde la web de GitHub, sin instalar nada.
+
+---
+
+## 1. Crear el repositorio
+
+1. Entra en <https://github.com> e inicia sesión, o crea una cuenta.
+2. Arriba a la derecha pulsa **+ → New repository**.
+3. Rellena el formulario:
+   - **Repository name:** `OverlayFX`
+   - **Description:** el texto del apartado [Descripción](#descripción-del-repositorio)
+   - Marca **Public**.
+   - **No** marques *Add a README file*, ni *.gitignore*, ni *license*: ya vienen en el zip.
+4. Pulsa **Create repository**.
+
+## 2. Subir el código
+
+1. Descomprime `OverlayFX-codigo-fuente.zip`. Sale una carpeta `OverlayFX` con 69 archivos.
+2. En la página del repositorio recién creado, pulsa el enlace **uploading an existing file**.
+3. Entra en la carpeta `OverlayFX`, selecciona **todo lo que hay dentro** (Ctrl + A) y arrástralo a la página.
+   > Arrastra el **contenido**, no la carpeta en sí: `README.md` tiene que quedar en la raíz del repositorio.
+4. Cuando termine de subir, escribe en *Commit changes*: `Primera versión (0.2.0)` y pulsa **Commit changes**.
+5. Comprueba que en la lista aparece la carpeta **`.github`**. Si no está, créala a mano:
+   1. Pulsa **Add file → Create new file**.
+   2. Como nombre escribe `.github/workflows/release.yml`.
+   3. Pega el contenido de ese archivo (está en el zip) y pulsa **Commit changes**.
+
+## 3. Descripción y etiquetas
+
+En la página principal del repositorio, pulsa la rueda **⚙** junto a **About**:
+
+- **Description:** el mismo texto de antes.
+- **Topics:** `roblox` `shaders` `reshade` `hlsl` `directx11` `overlay` `post-processing` `imgui` `windows`
+
+## 4. Publicar la versión descargable (Release)
+
+1. En la columna derecha pulsa **Releases → Create a new release**.
+2. En **Choose a tag** escribe `v0.2.0` y pulsa **Create new tag: v0.2.0 on publish**.
+3. **Release title:** `OverlayFX 0.2.0`
+4. En la descripción pega las [notas de la versión](#notas-de-la-versión).
+5. Arrastra `OverlayFX-0.2.0.zip` a la zona **Attach binaries**.
+6. Pulsa **Publish release**.
+
+A los pocos minutos, GitHub Actions compila el programa por su cuenta y añade a la Release el `.zip` oficial y `SHA256SUMS.txt` (la suma para comprobar el archivo). Puedes verlo en la pestaña **Actions**. Si ese proceso sale en rojo, no pasa nada: la Release funciona igual con el zip que subiste tú.
+
+## 5. Compartirlo
+
+Pasa este enlace, cambiando `TU_USUARIO` por tu nombre de usuario de GitHub:
+
+```
+https://github.com/TU_USUARIO/OverlayFX/releases/latest
+```
+
+---
+
+## Textos para copiar
+
+### Descripción del repositorio
+
+GitHub solo admite una descripción. Te recomiendo la inglesa, para que la entienda más gente:
+
+```
+Shader effects for Roblox that run outside the game: window capture + GPU post-processing + click-through overlay. ReShade-style menu, 28 effects, scene detection (rain, sun, water), 5 languages. No injection, no memory reading. Made with Claude.
+```
+
+En español:
+
+```
+Efectos de shaders para Roblox que funcionan por fuera del juego: captura de ventana + shaders en la GPU + overlay transparente. Menú estilo ReShade, 28 efectos, detección de escena (lluvia, sol, agua), 5 idiomas. Sin inyección ni lectura de memoria. Hecho con Claude.
+```
+
+### Notas de la versión
+
+```markdown
+## OverlayFX 0.2.0
+
+**EN:** Shader effects for Roblox that work from outside the game (window capture + transparent overlay). No injection, no memory reading, no data sent anywhere.
+
+- 28 effects in 6 categories and 15 built-in presets
+- Scene detector: rain, underwater, sun and water (estimated from the image colors)
+- Water on high graphics: eyedropper, minimum saturation and a "ripples and sparkles only" mode
+- Interface in English, Spanish, Portuguese, French and German
+
+**How to use:** download `OverlayFX-0.2.0.zip`, unzip it and run `OverlayFX.exe`. In Roblox, press **Ctrl + Home** to open the menu.
+Requires Windows 10 (1903+) or 11 and a DirectX 11 GPU. Windows SmartScreen may show a warning because the program is not signed: click *More info → Run anyway*.
+
+---
+
+**ES:** Efectos de shaders para Roblox que funcionan por fuera del juego (captura de ventana + overlay transparente). No inyecta nada, no lee la memoria y no envía datos a ningún sitio.
+
+- 28 efectos en 6 categorías y 15 presets de serie
+- Detector de escena: lluvia, bajo el agua, sol y agua (estimados a partir de los colores de la imagen)
+- Agua con gráficos altos: cuentagotas, saturación mínima y modo "solo ondas y destellos"
+- Interfaz en español, inglés, portugués, francés y alemán
+
+**Cómo usarlo:** descarga `OverlayFX-0.2.0.zip`, descomprímelo y abre `OverlayFX.exe`. En Roblox, pulsa **Ctrl + Inicio** para abrir el menú.
+Requiere Windows 10 (1903 o posterior) u 11 y una tarjeta gráfica con DirectX 11. Windows SmartScreen puede avisar porque el programa no está firmado: pulsa *Más información → Ejecutar de todas formas*.
+
+*Made with the help of Claude (Anthropic).*
+```
+
+---
+
+## Antes de publicar, ten en cuenta
+
+- **Privacidad:** el zip del código no contiene datos personales; lo he comprobado. Tus presets y ajustes están en `%APPDATA%\OverlayFX` y no se suben.
+- **Licencia:** el archivo `LICENSE` (MIT) dice *"Copyright (c) 2026 OverlayFX contributors"*. Si quieres que aparezca tu nombre o tu alias, cambia esa línea antes de subirlo.
+- **Marca:** no uses el logo de Roblox, y no pongas "Roblox" como nombre principal del repositorio, porque es una marca registrada. El README ya aclara que OverlayFX no está afiliado a Roblox.
+- **Próximas versiones:** cambia el número en `CMakeLists.txt` (`project(OverlayFX VERSION 0.3.0 ...)`), sube los archivos modificados con **Add file → Upload files** y crea una Release nueva con la etiqueta `v0.3.0`.
